@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save Tree Global</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4fff4;
+      color:#163b1f;
+    }
+
+    header{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,50,20,.75),rgba(0,80,30,.75)),
+      url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80");
+      background-size:cover;
+      background-position:center;
+      color:white;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 8%;
+      background:rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+      position:sticky;
+      top:0;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:bold;
+      color:#9cff9c;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    nav a:hover{
+      color:#9cff9c;
+    }
+
+    .hero{
+      padding:150px 8%;
+      max-width:850px;
+    }
+
+    .hero h1{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:25px;
+    }
+
+    .hero p{
+      font-size:21px;
+      line-height:1.7;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 32px;
+      border-radius:40px;
+      background:#2ecc71;
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+      box-shadow:0 10px 25px rgba(0,0,0,.3);
+      margin-right:12px;
+    }
+
+    .btn.secondary{
+      background:white;
+      color:#176b32;
+    }
+
+    section{
+      padding:80px 8%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:20px;
+      color:#145c2c;
+    }
+
+    .subtitle{
+      text-align:center;
+      max-width:800px;
+      margin:0 auto 50px;
+      color:#456b4c;
+      font-size:18px;
+      line-height:1.7;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,80,20,.12);
+      transition:.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card h3{
+      font-size:25px;
+      margin-bottom:15px;
+      color:#16753a;
+    }
+
+    .card p{
+      color:#48624d;
+      line-height:1.7;
+    }
+
+    .stats{
+      background:#0f5c2b;
+      color:white;
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:25px;
+      text-align:center;
+    }
+
+    .stat{
+      padding:30px;
+      background:rgba(255,255,255,.12);
+      border-radius:25px;
+    }
+
+    .stat h2{
+      font-size:45px;
+      color:#9cff9c;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 15px 35px rgba(0,0,0,.2);
+    }
+
+    .about-text h2{
+      font-size:42px;
+      color:#145c2c;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      font-size:18px;
+      line-height:1.8;
+      color:#456b4c;
+      margin-bottom:18px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      border-radius:25px;
+      transition:.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.04);
+    }
+
+    .cta{
+      text-align:center;
+      background:linear-gradient(135deg,#1abc64,#0b5d2a);
+      color:white;
+      border-radius:40px;
+      margin:60px 8%;
+      padding:70px 30px;
+    }
+
+    .cta h2{
+      font-size:45px;
+      margin-bottom:20px;
+    }
+
+    .cta p{
+      max-width:750px;
+      margin:auto;
+      font-size:19px;
+      line-height:1.7;
+      margin-bottom:30px;
+    }
+
+    form{
+      max-width:700px;
+      margin:auto;
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,80,20,.15);
+    }
+
+    input, textarea, select{
+      width:100%;
+      padding:16px;
+      margin-bottom:18px;
+      border:1px solid #c8e6c9;
+      border-radius:12px;
+      font-size:16px;
+      outline:none;
+    }
+
+    input:focus, textarea:focus, select:focus{
+      border-color:#2ecc71;
+    }
+
+    button{
+      width:100%;
+      padding:16px;
+      border:none;
+      background:#1f9d55;
+      color:white;
+      border-radius:30px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#13793d;
+    }
+
+    footer{
+      background:#082b16;
+      color:white;
+      padding:50px 8%;
+      text-align:center;
+    }
+
+    footer h2{
+      color:#9cff9c;
+      margin-bottom:15px;
+    }
+
+    footer p{
+      color:#d7ffd7;
+      line-height:1.7;
+    }
+
+    @media(max-width:768px){
+      nav{
+        flex-direction:column;
+        gap:18px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .hero{
+        padding-top:100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">🌳 SaveTree Global</div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>Save Trees, Save Earth, Save Future</h1>
+      <p>
+        Join a global green movement to protect forests, plant trees,
+        reduce pollution, support wildlife, and create a healthier planet
+        for future generations.
+      </p>
+      <a href="#volunteer" class="btn">Join Movement</a>
+      <a href="#mission" class="btn secondary">Learn More</a>
+    </div>
+  </header>
+
+  <section id="mission">
+    <h2 class="title">Our Global Mission</h2>
+    <p class="subtitle">
+      Trees are the lungs of our planet. Our mission is to inspire people,
+      schools, companies, and communities worldwide to plant more trees,
+      protect forests, and live sustainably.
+    </p>
+
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80">
+
+      <div class="about-text">
+        <h2>Why Trees Matter?</h2>
+        <p>🌱 Trees provide oxygen and clean the air.</p>
+        <p>🌎 Trees fight climate change by absorbing carbon dioxide.</p>
+        <p>🐦 Trees protect animals, birds, and biodiversity.</p>
+        <p>💧 Trees help save water and prevent soil erosion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 class="title">Website Features</h2>
+    <p class="subtitle">
+      A complete global awareness website with useful sections for campaigns,
+      donations, volunteers, education, and environmental action.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🌳 Tree Plantation</h3>
+        <p>Organize plantation drives in schools, colleges, parks, cities, and villages.</p>
+      </div>
+
+      <div class="card">
+        <h3>🌍 Global Campaign</h3>
+        <p>Connect people worldwide to support green earth and climate action.</p>
+      </div>
+
+      <div class="card">
+        <h3>🤝 Volunteer Program</h3>
+        <p>Allow students and citizens to join events and spread awareness.</p>
+      </div>
+
+      <div class="card">
+        <h3>💚 Donation Support</h3>
+        <p>Encourage people to sponsor trees and support forest protection programs.</p>
+      </div>
+
+      <div class="card">
+        <h3>📚 Eco Education</h3>
+        <p>Share knowledge about environment, pollution control, and sustainability.</p>
+      </div>
+
+      <div class="card">
+        <h3>📊 Impact Tracking</h3>
+        <p>Show number of trees planted, volunteers joined, and cities covered.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <h2 class="title" style="color:white;">Our Impact</h2>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <h2>50K+</h2>
+        <p>Trees Planted</p>
+      </div>
+
+      <div class="stat">
+        <h2>120+</h2>
+        <p>Green Campaigns</p>
+      </div>
+
+      <div class="stat">
+        <h2>30+</h2>
+        <p>Countries Reached</p>
+      </div>
+
+      <div class="stat">
+        <h2>10K+</h2>
+        <p>Volunteers</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title">Green Gallery</h2>
+    <p class="subtitle">Moments from plantation drives and nature protection campaigns.</p>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=700&q=80">
+      <img src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=700&q=80">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=80">
+      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=80">
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>One Tree Can Change One Life</h2>
+    <p>
+      Be a part of the green revolution. Plant a tree today and give oxygen,
+      shade, food, and life to tomorrow.
+    </p>
+    <a href="#volunteer" class="btn secondary">Become Volunteer</a>
+  </div>
+
+  <section id="volunteer">
+    <h2 class="title">Join As Volunteer</h2>
+    <p class="subtitle">Fill this form UI and become part of the Save Tree Global mission.</p>
+
+    <form>
+      <input type="text" placeholder="Your Full Name" required>
+      <input type="email" placeholder="Your Email Address" required>
+      <input type="text" placeholder="Your City / Country" required>
+
+      <select>
+        <option>Select Interest</option>
+        <option>Tree Plantation</option>
+        <option>Awareness Campaign</option>
+        <option>Donation Support</option>
+        <option>Social Media Promotion</option>
+      </select>
+
+      <textarea rows="5" placeholder="Why do you want to join?"></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </section>
+
+  <footer id="contact">
+    <h2>🌳 SaveTree Global</h2>
+    <p>
+      Protect Nature • Plant Trees • Save Earth  
+      <br>
+      Email: support@savetreeglobal.org
+      <br>
+      © 2026 SaveTree Global. All Rights Reserved.
+    </p>
+  </footer>
+
+</body>
+</html>
